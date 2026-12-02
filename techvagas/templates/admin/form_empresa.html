@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import campo with context %}
+
+{% block title %}{{ titulo }} — TechVagas{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <a href="{{ url_for('admin.painel') }}#empresas" class="small"><i class="bi bi-arrow-left"></i> Voltar ao painel</a>
+        <h1 class="h2 mt-2 mb-4">{{ titulo }}</h1>
+        <div class="contact-card">
+          <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="row g-3">
+              {{ campo(form.nome, 'col-md-6') }}
+              {{ campo(form.segmento, 'col-md-6') }}
+              {{ campo(form.cidade, 'col-md-6') }}
+              {{ campo(form.site, 'col-md-6') }}
+              {{ campo(form.descricao, rows=4) }}
+            </div>
+            {{ form.salvar(class="btn btn-brand mt-4 px-4") }}
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+{# Abas do painel — espera a variável "aba" #}
+<ul class="nav nav-pills tv-admin-nav mb-4 flex-wrap gap-1">
+  <li class="nav-item"><a class="nav-link {% if aba == 'painel' %}active{% endif %}" href="{{ url_for('admin.painel') }}"><i class="bi bi-speedometer2"></i> Visão geral</a></li>
+  <li class="nav-item"><a class="nav-link {% if aba == 'candidaturas' %}active{% endif %}" href="{{ url_for('admin.candidaturas') }}"><i class="bi bi-people"></i> Candidaturas</a></li>
+  <li class="nav-item"><a class="nav-link {% if aba == 'mensagens' %}active{% endif %}" href="{{ url_for('admin.mensagens') }}"><i class="bi bi-envelope"></i> Mensagens e newsletter</a></li>
+  <li class="nav-item ms-md-auto"><a class="nav-link" href="{{ url_for('admin.logout') }}"><i class="bi bi-box-arrow-right"></i> Sair</a></li>
+</ul>

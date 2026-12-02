@@ -91,3 +91,58 @@ class NewsletterForm(FlaskForm):
 # ---------------------------------------------------------------------------
 # Formulários do painel administrativo
 # ---------------------------------------------------------------------------
+class LoginForm(FlaskForm):
+    senha = PasswordField("Senha do painel", validators=[DataRequired("Informe a senha.")])
+    entrar = SubmitField("Entrar")
+
+
+class EmpresaForm(FlaskForm):
+    nome = StringField("Nome da empresa", validators=[DataRequired(), Length(min=2, max=120)])
+    segmento = StringField("Segmento", validators=[DataRequired(), Length(max=80)],
+                           render_kw={"placeholder": "Ex.: Fintech, Dados e BI"})
+    cidade = StringField("Cidade", validators=[DataRequired(), Length(max=80)],
+                         render_kw={"placeholder": "Ex.: São Paulo, SP"})
+    site = StringField("Site (opcional)", validators=[
+        Optional(), URL(message="Informe uma URL válida."), Length(max=200)])
+    descricao = TextAreaField("Descrição", validators=[
+        DataRequired(), Length(min=20, max=1000,
+                               message="A descrição deve ter entre 20 e 1000 caracteres.")])
+    salvar = SubmitField("Salvar empresa")
+
+    def __init__(self, *args, empresa_atual=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._empresa_atual = empresa_atual
+
+    def validate_nome(self, field):
+        existente = Empresa.query.filter(Empresa.nome.ilike(field.data.strip())).first()
+        if existente and existente is not self._empresa_atual:
+            raise ValidationError("Já existe uma empresa com esse nome.")
+
+
+class VagaForm(FlaskForm):
+    titulo = StringField("Título da vaga", validators=[DataRequired(), Length(min=5, max=150)])
+    empresa_id = SelectField("Empresa", coerce=int, validators=[DataRequired("Escolha a empresa.")])
+    area = SelectField("Área", choices=list(AREAS.items()), validators=[DataRequired()])
+    tipo = SelectField("Tipo de contrato", choices=_opcoes(TIPOS_CONTRATO), validators=[DataRequired()])
+    senioridade = SelectField("Senioridade", choices=_opcoes(SENIORIDADES), validators=[DataRequired()])
+    modalidade = SelectField("Modalidade", choices=_opcoes(MODALIDADES), validators=[DataRequired()])
+    local = StringField("Local", validators=[DataRequired(), Length(max=80)],
+                        render_kw={"placeholder": "Ex.: Remoto (Brasil) ou Curitiba, PR"})
+    salario = StringField("Faixa salarial", validators=[DataRequired(), Length(max=80)],
+                          render_kw={"placeholder": "Ex.: R$ 4.000 a R$ 5.000"})
+    tags = StringField("Tecnologias (separadas por vírgula)", validators=[Optional(), Length(max=200)],
+                       render_kw={"placeholder": "Ex.: Python, Flask, SQL"})
+    descricao = TextAreaField("Descrição", validators=[DataRequired(), Length(min=20, max=2000)])
+    requisitos = TextAreaField("Requisitos (um por linha)", validators=[DataRequired(), Length(max=2000)])
+    ativa = BooleanField("Vaga ativa (visível no site)", default=True)
+    salvar = SubmitField("Salvar vaga")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.empresa_id.choices = [(0, "Selecione...")] + [
+            (e.id, e.nome) for e in Empresa.query.order_by(Empresa.nome).all()
+        ]
+
+    def validate_empresa_id(self, field):
+        if not field.data or db.session.get(Empresa, field.data) is None:
+            raise ValidationError("Escolha uma empresa válida.")

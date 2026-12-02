@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import campo with context %}
+
+{% block title %}{{ titulo }} — TechVagas{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <a href="{{ url_for('admin.painel') }}#vagas" class="small"><i class="bi bi-arrow-left"></i> Voltar ao painel</a>
+        <h1 class="h2 mt-2 mb-4">{{ titulo }}</h1>
+        <div class="contact-card">
+          <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="row g-3">
+              {{ campo(form.titulo, 'col-md-8') }}
+              {{ campo(form.empresa_id, 'col-md-4') }}
+              {{ campo(form.area, 'col-md-3') }}
+              {{ campo(form.tipo, 'col-md-3') }}
+              {{ campo(form.senioridade, 'col-md-3') }}
+              {{ campo(form.modalidade, 'col-md-3') }}
+              {{ campo(form.local, 'col-md-6') }}
+              {{ campo(form.salario, 'col-md-6') }}
+              {{ campo(form.tags) }}
+              {{ campo(form.descricao, rows=4) }}
+              {{ campo(form.requisitos, rows=4) }}
+              {{ campo(form.ativa) }}
+            </div>
+            {% if not vaga %}
+              <p class="small text-muted-soft mt-3 mb-0">O código da vaga (ex.: BKD-062) é gerado automaticamente a partir da área.</p>
+            {% endif %}
+            {{ form.salvar(class="btn btn-brand mt-4 px-4") }}
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Mensagens — TechVagas{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="h2 mb-3">Mensagens e newsletter</h1>
+    {% set aba = 'mensagens' %}{% include "admin/_nav.html" %}
+
+    <h2 class="h4">Mensagens de contato</h2>
+    <div class="table-responsive tv-table mb-5">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>Data</th><th>Remetente</th><th>Assunto</th><th>Mensagem</th><th class="text-end">Status</th></tr></thead>
+        <tbody>
+        {% for m in mensagens %}
+          <tr class="{% if m.lida %}text-muted-soft{% else %}fw-semibold-row{% endif %}">
+            <td class="small text-nowrap">{{ m.enviada_em|data_hora_br }}</td>
+            <td>
+              <div>{{ m.nome }}</div>
+              <div class="small"><a href="mailto:{{ m.email }}">{{ m.email }}</a></div>
+              {% if m.telefone %}<div class="small text-muted-soft">{{ m.telefone }}</div>{% endif %}
+            </td>
+            <td class="small">{{ m.assunto }}</td>
+            <td class="small" style="max-width:380px; white-space:pre-line">{{ m.mensagem }}</td>
+            <td class="text-end">
+              <form method="post" action="{{ url_for('admin.mensagem_lida', id=m.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm {{ 'btn-ghost' if m.lida else 'btn-outline-brand' }} text-nowrap">
+                  {{ 'Marcar como não lida' if m.lida else 'Marcar como lida' }}
+                </button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="text-center text-muted-soft py-4">Nenhuma mensagem recebida.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="h4" id="newsletter">Inscritos na newsletter ({{ inscricoes|length }})</h2>
+    <div class="table-responsive tv-table">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>E-mail</th><th>Inscrito em</th></tr></thead>
+        <tbody>
+        {% for i in inscricoes %}
+          <tr><td>{{ i.email }}</td><td class="small">{{ i.inscrito_em|data_hora_br }}</td></tr>
+        {% else %}
+          <tr><td colspan="2" class="text-center text-muted-soft py-4">Nenhum inscrito ainda.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
