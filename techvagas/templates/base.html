@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title>{% block title %}TechVagas — Portal de Vagas e Estágios de TI{% endblock %}</title>
+<meta name="description" content="TechVagas conecta estudantes e profissionais de TI a vagas e estágios em empresas de tecnologia de todo o Brasil.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% set ep = request.endpoint or '' %}
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar navbar-expand-lg tv-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('main.index') }}"><span class="brand-mark">&lt;/&gt;</span>TechVagas</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Abrir menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link {% if ep == 'main.index' %}active{% endif %}" href="{{ url_for('main.index') }}">Início</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% if ep in ['main.vagas', 'main.vaga_detalhe'] %}active{% endif %}" href="{{ url_for('main.vagas') }}" id="navVagas" role="button" data-bs-toggle="dropdown" aria-expanded="false">Vagas</a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navVagas">
+            <li><a class="dropdown-item" href="{{ url_for('main.vagas') }}">Todas as vagas</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{{ url_for('main.vagas', area='frontend') }}">Frontend <br><small>HTML, CSS, JavaScript, frameworks</small></a></li>
+            <li><a class="dropdown-item" href="{{ url_for('main.vagas', area='backend') }}">Backend <br><small>APIs, bancos de dados, servidores</small></a></li>
+            <li><a class="dropdown-item" href="{{ url_for('main.vagas', area='mobile') }}">Mobile <br><small>Android, iOS, apps híbridos</small></a></li>
+            <li><a class="dropdown-item" href="{{ url_for('main.vagas', area='dados') }}">Dados &amp; IA <br><small>Análise de dados, machine learning</small></a></li>
+            <li><a class="dropdown-item" href="{{ url_for('main.vagas', area='devops') }}">DevOps &amp; Infra <br><small>Nuvem, CI/CD, observabilidade</small></a></li>
+            <li><a class="dropdown-item" href="{{ url_for('main.vagas', area='uxui') }}">UX/UI Design <br><small>Pesquisa, produto, interfaces</small></a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{{ url_for('main.vagas', senioridade='Estágio') }}">Somente estágios</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link {% if ep.startswith('main.empresa') %}active{% endif %}" href="{{ url_for('main.empresas') }}">Empresas</a></li>
+        <li class="nav-item">
+          <a class="nav-link {% if ep == 'main.favoritos' %}active{% endif %}" href="{{ url_for('main.favoritos') }}">
+            Favoritos <span class="badge rounded-pill text-bg-light border" id="contadorFavoritos">{{ favoritos|length }}</span>
+          </a>
+        </li>
+        <li class="nav-item"><a class="nav-link {% if ep == 'main.contato' %}active{% endif %}" href="{{ url_for('main.contato') }}">Contato</a></li>
+        {% if admin_logado %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% if ep.startswith('admin.') %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-gear"></i> Painel</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{{ url_for('admin.painel') }}">Visão geral</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('admin.vaga_nova') }}">Publicar vaga</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('admin.empresa_nova') }}">Cadastrar empresa</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('admin.candidaturas') }}">Candidaturas</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('admin.mensagens') }}">Mensagens</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{{ url_for('admin.logout') }}">Sair</a></li>
+          </ul>
+        </li>
+        {% endif %}
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+          <a class="btn btn-brand btn-sm px-3" href="{{ url_for('main.vagas') }}">Ver vagas abertas</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<!-- ===== Footer ===== -->
+<footer class="tv-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <h6><span class="mono">&lt;/&gt;</span> TechVagas</h6>
+        <p class="small">Portal de vagas e estágios de TI, feito para conectar talentos a empresas de tecnologia do Brasil.</p>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6>Navegação</h6>
+        <ul class="list-unstyled small">
+          <li><a href="{{ url_for('main.index') }}">Início</a></li>
+          <li><a href="{{ url_for('main.vagas') }}">Vagas</a></li>
+          <li><a href="{{ url_for('main.empresas') }}">Empresas</a></li>
+          <li><a href="{{ url_for('main.contato') }}">Contato</a></li>
+          <li><a href="{{ url_for('admin.painel') }}">Área administrativa</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6>Áreas</h6>
+        <ul class="list-unstyled small">
+          <li><a href="{{ url_for('main.vagas', area='frontend') }}">Frontend</a></li>
+          <li><a href="{{ url_for('main.vagas', area='backend') }}">Backend</a></li>
+          <li><a href="{{ url_for('main.vagas', area='dados') }}">Dados &amp; IA</a></li>
+          <li><a href="{{ url_for('main.vagas', area='devops') }}">DevOps</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Receba novas vagas por e-mail</h6>
+        <form action="{{ url_for('main.newsletter') }}" method="post" class="d-flex gap-2" novalidate>
+          {{ form_newsletter.hidden_tag() }}
+          {{ form_newsletter.email(class="form-control form-control-sm", type="email", placeholder="seu@email.com", **{"aria-label": "E-mail"}) }}
+          {{ form_newsletter.inscrever(class="btn btn-brand btn-sm") }}
+        </form>
+      </div>
+    </div>
+    <div class="bottom-bar d-flex flex-wrap justify-content-between gap-2">
+      <span>© {{ ano_atual }} TechVagas. Projeto acadêmico — Introdução a Dev Web.</span>
+      <span>Dados de vagas e empresas são fictícios, para fins didáticos.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Voltar ao topo"><i class="bi bi-arrow-up"></i></button>
+
+<!-- Mensagens flash do Flask, exibidas como toasts pelo script.js -->
+<div class="tv-toast-area position-fixed bottom-0 end-0 p-3">
+  {% with mensagens = get_flashed_messages(with_categories=true) %}
+    {% for categoria, mensagem in mensagens %}
+    <div class="toast align-items-center border-0 tv-flash text-bg-{{ {'success': 'success', 'danger': 'danger', 'warning': 'warning', 'info': 'dark'}.get(categoria, 'dark') }}" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">{{ mensagem }}</div>
+        <button type="button" class="btn-close {% if categoria != 'warning' %}btn-close-white{% endif %} me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar"></button>
+      </div>
+    </div>
+    {% endfor %}
+  {% endwith %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

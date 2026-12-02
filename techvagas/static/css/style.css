@@ -1,0 +1,376 @@
+/* =========================================================
+   TechVagas — folha de estilos compartilhada
+   ========================================================= */
+
+:root {
+  --ink: #14202B;
+  --ink-soft: #33454B;
+  --muted: #5B6B66;
+  --bg: #F4F6F5;
+  --surface: #FFFFFF;
+  --line: #DDE3E0;
+  --primary: #0B6E4F;
+  --primary-dark: #084936;
+  --primary-tint: #E4F1EC;
+  --accent: #F2A007;
+  --accent-dark: #C9820B;
+  --danger: #C0392B;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --font-head: "Space Grotesk", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, .display-font {
+  font-family: var(--font-head);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a { text-decoration: none; }
+.text-muted-soft { color: var(--muted) !important; }
+.mono { font-family: var(--font-mono); }
+
+/* ---------- Navbar ---------- */
+.tv-navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding-top: .85rem;
+  padding-bottom: .85rem;
+}
+.tv-navbar .navbar-brand {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.tv-navbar .navbar-brand .brand-mark {
+  font-family: var(--font-mono);
+  color: var(--primary);
+  background: var(--primary-tint);
+  border-radius: var(--radius-sm);
+  padding: .1rem .4rem;
+  font-size: 1.1rem;
+}
+.tv-navbar .nav-link {
+  color: var(--ink-soft);
+  font-weight: 500;
+  padding: .5rem .9rem !important;
+}
+.tv-navbar .nav-link.active,
+.tv-navbar .nav-link:hover {
+  color: var(--primary-dark);
+}
+.tv-navbar .dropdown-menu {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 28px rgba(20, 32, 43, .08);
+  padding: .5rem;
+}
+.tv-navbar .dropdown-item {
+  border-radius: var(--radius-sm);
+  padding: .5rem .75rem;
+  font-size: .93rem;
+}
+.tv-navbar .dropdown-item:hover,
+.tv-navbar .dropdown-item:focus {
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+}
+.tv-navbar .dropdown-item small { color: var(--muted); }
+
+/* ---------- Buttons ---------- */
+.btn-brand {
+  background: var(--accent);
+  border: 1px solid var(--accent-dark);
+  color: var(--ink);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+.btn-brand:hover, .btn-brand:focus {
+  background: var(--accent-dark);
+  color: var(--ink);
+}
+.btn-outline-brand {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary-dark);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+.btn-outline-brand:hover {
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  border-radius: var(--radius-sm);
+}
+.btn-ghost:hover { border-color: var(--primary); color: var(--primary-dark); }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 4.5rem 0 3.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  max-width: 24ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero p.lead {
+  max-width: 62ch;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--ink-soft);
+}
+.hero .row > div:first-child {
+  text-align: center;
+}
+.hero form {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  justify-content: center;
+}
+.hero-stats {
+  display: flex;
+  max-width: 720px;
+  gap: 1rem;
+  margin-top: 2rem;
+  margin-left: auto;
+  margin-right: auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.hero-stats .stat {
+  flex: 1 1 0;
+  min-width: 140px;
+}
+.hero-stats .stat b {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  color: var(--primary-dark);
+}
+.hero-stats .stat span {
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+/* Terminal card — elemento visual característico do tema */
+.terminal-card {
+  background: var(--ink);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(20, 32, 43, .18);
+}
+.terminal-card .terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .65rem .9rem;
+  background: #0E1620;
+  border-bottom: 1px solid #253340;
+}
+.terminal-card .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #445;
+}
+.terminal-card .dot.red { background: #E5654B; }
+.terminal-card .dot.yellow { background: #E5B84B; }
+.terminal-card .dot.green { background: #4BC98E; }
+.terminal-card .terminal-title {
+  margin-left: .5rem;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  color: #8FA3AF;
+}
+.terminal-card .terminal-body {
+  padding: 1.1rem 1.2rem 1.3rem;
+  font-family: var(--font-mono);
+  font-size: .84rem;
+  color: #C9D6DC;
+}
+.terminal-card .terminal-body .line { margin-bottom: .55rem; }
+.terminal-card .terminal-body .prompt { color: #4BC98E; }
+.terminal-card .terminal-body .path { color: #6FA8DC; }
+.terminal-card .terminal-body .tag-remote { color: #F2C037; }
+.terminal-card .terminal-body .comment { color: #63767F; }
+
+/* ---------- Sections ---------- */
+.section { padding: 3.5rem 0; }
+.section-head { margin-bottom: 2rem; }
+.section-head h2 { font-size: 1.7rem; }
+.section-head p { color: var(--muted); max-width: 60ch; }
+
+/* ---------- Job cards ---------- */
+.job-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  height: 100%;
+  transition: border-color .15s ease;
+}
+.job-card:hover { border-color: var(--primary); }
+.job-card .job-code {
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  color: var(--muted);
+}
+.job-card h3 {
+  font-size: 1.1rem;
+  margin: .25rem 0 .1rem;
+}
+.job-card .job-company {
+  color: var(--muted);
+  font-size: .92rem;
+  margin-bottom: .75rem;
+}
+.job-card .badge-tag {
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  font-weight: 500;
+  border-radius: 999px;
+  padding: .3rem .65rem;
+  font-size: .76rem;
+  margin: 0 .3rem .3rem 0;
+  display: inline-block;
+}
+.job-card .job-meta {
+  font-size: .82rem;
+  color: var(--ink-soft);
+  border-top: 1px dashed var(--line);
+  padding-top: .75rem;
+  margin-top: .75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.fav-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 50%;
+  width: 34px; height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+.fav-btn.is-fav { color: var(--accent-dark); border-color: var(--accent); }
+
+/* ---------- Filters (vagas.html) ---------- */
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+.filter-panel label { font-size: .85rem; font-weight: 600; }
+.filter-panel .form-select,
+.filter-panel .form-control { font-size: .9rem; }
+
+/* ---------- Company cards ---------- */
+.company-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  height: 100%;
+}
+.company-logo {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  font-family: var(--font-head);
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+}
+
+/* ---------- Steps ---------- */
+.step-item {
+  border-top: 2px solid var(--line);
+  padding-top: 1rem;
+}
+.step-item .step-num {
+  font-family: var(--font-mono);
+  color: var(--primary);
+  font-size: .85rem;
+}
+
+/* ---------- Contato ---------- */
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+}
+.faq-item .accordion-button:not(.collapsed) {
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  box-shadow: none;
+}
+.accordion-button:focus { box-shadow: none; border-color: var(--primary); }
+
+/* ---------- Footer ---------- */
+.tv-footer {
+  background: var(--ink);
+  color: #C9D6DC;
+  padding: 3rem 0 1.5rem;
+}
+.tv-footer h6 {
+  color: #fff;
+  font-family: var(--font-head);
+  margin-bottom: 1rem;
+}
+.tv-footer a { color: #A9BAC1; }
+.tv-footer a:hover { color: #fff; }
+.tv-footer .bottom-bar {
+  border-top: 1px solid #26343E;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  font-size: .85rem;
+  color: #7E919A;
+}
+
+/* ---------- Back to top ---------- */
+#backToTop {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ink);
+  color: #fff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(20,32,43,.25);
+  z-index: 1030;
+}
+#backToTop.show { display: inline-flex; }
+
+/* ---------- Toast wrapper ---------- */
