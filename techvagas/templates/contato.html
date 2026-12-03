@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import campo with context %}
+
+{% block title %}Contato — TechVagas{% endblock %}
+
+{% block content %}
+<header class="section pb-0">
+  <div class="container">
+    <div class="section-head mb-4">
+      <h1 class="h2">Fale com a gente</h1>
+      <p>Dúvidas sobre uma vaga, sugestões de melhoria ou quer publicar vagas da sua empresa? Escreva pra gente.</p>
+    </div>
+  </div>
+</header>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="contact-card">
+          <form method="post" action="{{ url_for('main.contato') }}" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="row g-3">
+              {{ campo(form.nome, 'col-md-6') }}
+              {{ campo(form.email, 'col-md-6') }}
+              {{ campo(form.assunto, 'col-md-6') }}
+              {{ campo(form.telefone, 'col-md-6') }}
+              {{ campo(form.mensagem) }}
+              {{ campo(form.privacidade) }}
+            </div>
+            {{ form.enviar(class="btn btn-brand mt-4 px-4") }}
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="mb-4">
+          <h2 class="h5">Outros canais</h2>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><i class="bi bi-envelope me-2 text-muted-soft"></i>contato@techvagas.exemplo</li>
+            <li class="mb-2"><i class="bi bi-geo-alt me-2 text-muted-soft"></i>Atendimento remoto, em todo o Brasil</li>
+            <li class="mb-2"><i class="bi bi-clock me-2 text-muted-soft"></i>Segunda a sexta, 9h às 18h</li>
+          </ul>
+        </div>
+
+        <h2 class="h5">Perguntas frequentes</h2>
+        {% set faq = [
+          ("Preciso pagar para me candidatar às vagas?",
+           "Não. O TechVagas é gratuito para quem busca vagas. Nenhuma empresa parceira pode cobrar para avaliar sua candidatura."),
+          ("Como minha empresa publica vagas no portal?",
+           "Preencha o formulário ao lado com o assunto \"Quero publicar vagas\". Nossa equipe cadastra a empresa e publica as vagas pelo painel administrativo."),
+          ("Posso me candidatar a mais de uma vaga?",
+           "Sim! Você pode se candidatar a quantas vagas quiser (uma candidatura por e-mail em cada vaga) e favoritar as que mais te interessam."),
+          ("As vagas listadas são reais?",
+           "Este é um projeto acadêmico da disciplina de Introdução a Dev Web: empresas, vagas e candidaturas são fictícias, usadas apenas para demonstrar as funcionalidades do site."),
+        ] %}
+        <div class="accordion" id="faqAccordion">
+          {% for pergunta, resposta in faq %}
+          <div class="accordion-item faq-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button {% if not loop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ loop.index }}">
+                {{ pergunta }}
+              </button>
+            </h3>
+            <div id="faq{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" data-bs-parent="#faqAccordion">
+              <div class="accordion-body small">{{ resposta }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

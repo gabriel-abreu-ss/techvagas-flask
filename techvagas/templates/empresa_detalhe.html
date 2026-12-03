@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import cartao_vaga with context %}
+
+{% block title %}{{ empresa.nome }} — TechVagas{% endblock %}
+
+{% block content %}
+<header class="section pb-0">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.empresas') }}">Empresas</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ empresa.nome }}</li>
+      </ol>
+    </nav>
+    <div class="company-card d-md-flex gap-4 align-items-start">
+      <div class="company-logo flex-shrink-0">{{ empresa.sigla }}</div>
+      <div class="flex-grow-1">
+        <h1 class="h3 mb-1">{{ empresa.nome }}</h1>
+        <div class="text-muted-soft small mb-2">{{ empresa.segmento }} · {{ empresa.cidade }}</div>
+        <p class="mb-2">{{ empresa.descricao }}</p>
+        {% if empresa.site %}
+          <a href="{{ empresa.site }}" target="_blank" rel="noopener" class="small"><i class="bi bi-box-arrow-up-right"></i> {{ empresa.site }}</a>
+        {% endif %}
+      </div>
+      {% if admin_logado %}
+      <div class="d-flex flex-column gap-2 mt-3 mt-md-0">
+        <a href="{{ url_for('admin.empresa_editar', id=empresa.id) }}" class="btn btn-sm btn-ghost"><i class="bi bi-pencil"></i> Editar</a>
+        <a href="{{ url_for('admin.vaga_nova', empresa=empresa.id) }}" class="btn btn-sm btn-outline-brand"><i class="bi bi-plus-lg"></i> Nova vaga</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    {% set ativas = empresa.vagas_ativas %}
+    <div class="section-head mb-3">
+      <h2>Vagas abertas ({{ ativas|length }})</h2>
+    </div>
+    <div class="row">
+      {% for vaga in ativas %}
+        {{ cartao_vaga(vaga, mostrar_empresa=False) }}
+      {% else %}
+        <p class="text-muted-soft">Esta empresa não tem vagas abertas no momento.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

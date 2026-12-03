@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import cta with context %}
+
+{% block title %}Empresas parceiras — TechVagas{% endblock %}
+
+{% block content %}
+<header class="section pb-0">
+  <div class="container">
+    <div class="section-head mb-4 d-flex justify-content-between align-items-end flex-wrap gap-2">
+      <div>
+        <h1 class="h2">Empresas parceiras</h1>
+        <p class="mb-0">Conheça os times de tecnologia que publicam vagas no TechVagas e veja quantas vagas cada um tem aberta agora.</p>
+      </div>
+      {% if admin_logado %}
+        <a href="{{ url_for('admin.empresa_nova') }}" class="btn btn-outline-brand"><i class="bi bi-plus-lg"></i> Cadastrar empresa</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="row">
+      {% for empresa in empresas %}
+        {% include "partials/_cartao_empresa.html" %}
+      {% else %}
+        <p class="text-muted-soft">Nenhuma empresa cadastrada ainda.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    {{ cta("Quer publicar vagas no TechVagas?",
+           "Fale com a nossa equipe e leve as vagas da sua empresa até estudantes e profissionais de TI.",
+           "Quero cadastrar minha empresa", url_for('main.contato', assunto='Quero publicar vagas')) }}
+  </div>
+</section>
+{% endblock %}
