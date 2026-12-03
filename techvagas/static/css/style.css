@@ -374,3 +374,57 @@ a { text-decoration: none; }
 #backToTop.show { display: inline-flex; }
 
 /* ---------- Toast wrapper ---------- */
+.tv-toast-area { z-index: 1080; }
+
+/* ---------- Adições da versão Flask ---------- */
+.badge-tag {
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+  font-weight: 500;
+  border-radius: 999px;
+  padding: .3rem .65rem;
+  font-size: .76rem;
+  margin: 0 .3rem .3rem 0;
+  display: inline-block;
+}
+.job-card h3 a { color: var(--ink); }
+.job-card h3 a:hover { color: var(--primary-dark); }
+.contact-card .form-label { font-size: .9rem; font-weight: 600; }
+.breadcrumb a { color: var(--primary-dark); }
+
+/* Paginação */
+.tv-pagination .page-link { color: var(--primary-dark); border-color: var(--line); }
+.tv-pagination .page-item.active .page-link {
+  background: var(--primary); border-color: var(--primary); color: #fff;
+}
+
+/* Painel administrativo */
+.tv-admin-nav .nav-link { color: var(--ink-soft); border: 1px solid var(--line); background: var(--surface); }
+.tv-admin-nav .nav-link.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.tv-stat-card { padding: 1.1rem; }
+.tv-stat-card:hover { border-color: var(--primary); }
+.tv-stat-num { font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.tv-table {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.tv-table .table { --bs-table-bg: transparent; }
+.tv-table thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+.tv-table td a { color: var(--primary-dark); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+  .hero { padding: 3rem 0 2.5rem; }
+  .hero-stats { gap: 1.25rem; }
+  .terminal-card { margin-top: 2rem; }
+}
+@media (max-width: 575.98px) {
+  .hero-stats { gap: 1rem; }
+  .hero-stats .stat b { font-size: 1.3rem; }
+  .section { padding: 2.5rem 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
