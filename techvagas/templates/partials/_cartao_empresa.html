@@ -1,0 +1,13 @@
+{# Cartão de empresa — espera a variável "empresa" no contexto #}
+{% set qtd = empresa.vagas_ativas|length %}
+<div class="col-md-6 col-lg-4 mb-4">
+  <div class="company-card">
+    <div class="company-logo">{{ empresa.sigla }}</div>
+    <h3 class="h5 mb-1"><a href="{{ url_for('main.empresa_detalhe', slug=empresa.slug) }}" class="text-reset">{{ empresa.nome }}</a></h3>
+    <div class="text-muted-soft small mb-2">{{ empresa.segmento }} · {{ empresa.cidade }}</div>
+    <p class="small mb-3">{{ empresa.descricao }}</p>
+    <a class="btn btn-sm btn-outline-brand" href="{{ url_for('main.empresa_detalhe', slug=empresa.slug) }}">
+      {{ qtd }} vaga{{ '' if qtd == 1 else 's' }} aberta{{ '' if qtd == 1 else 's' }}
+    </a>
+  </div>
+</div>

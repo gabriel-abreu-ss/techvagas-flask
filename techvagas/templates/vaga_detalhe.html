@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import cartao_vaga, botao_favorito, campo with context %}
+
+{% block title %}{{ vaga.titulo }} — TechVagas{% endblock %}
+
+{% block content %}
+<header class="section pb-0">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.vagas') }}">Vagas</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('main.vagas', area=vaga.area) }}">{{ vaga.area_nome }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ vaga.codigo }}</li>
+      </ol>
+    </nav>
+    {% if not vaga.ativa %}
+      <div class="alert alert-warning small">Esta vaga está <b>desativada</b> e só aparece para administradores.</div>
+    {% endif %}
+    <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+      <div>
+        <p class="mono small text-muted-soft mb-1">{{ vaga.codigo }} · publicado em {{ vaga.publicado|data_br }}</p>
+        <h1 class="h2 mb-1">{{ vaga.titulo }}</h1>
+        <p class="fw-semibold mb-0">
+          <a href="{{ url_for('main.empresa_detalhe', slug=vaga.empresa.slug) }}" class="text-reset">{{ vaga.empresa.nome }}</a> · {{ vaga.local }}
+        </p>
+      </div>
+      <div class="d-flex gap-2 align-items-center">
+        {{ botao_favorito(vaga) }}
+        {% if admin_logado %}
+          <a href="{{ url_for('admin.vaga_editar', id=vaga.id) }}" class="btn btn-sm btn-ghost"><i class="bi bi-pencil"></i> Editar</a>
+          <a href="{{ url_for('admin.candidaturas', vaga=vaga.id) }}" class="btn btn-sm btn-ghost"><i class="bi bi-people"></i> {{ vaga.candidaturas|length }} candidatura(s)</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="contact-card">
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6"><div class="small text-muted-soft">Tipo de contrato</div><div>{{ vaga.tipo }} · {{ vaga.modalidade }} · {{ vaga.senioridade }}</div></div>
+            <div class="col-sm-6"><div class="small text-muted-soft">Faixa salarial</div><div>{{ vaga.salario }}</div></div>
+          </div>
+          <div class="mb-3">
+            {% for tag in vaga.tags %}<span class="badge-tag">{{ tag }}</span>{% endfor %}
+          </div>
+          <h2 class="h5">Sobre a vaga</h2>
+          <p>{{ vaga.descricao }}</p>
+          <h2 class="h5 mt-3">Requisitos</h2>
+          <ul class="mb-0">
+            {% for req in vaga.requisitos %}<li>{{ req }}</li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="contact-card" id="candidatar">
+          <h2 class="h5 mb-3">Candidatar-se</h2>
+          <form method="post" action="{{ url_for('main.vaga_detalhe', codigo=vaga.codigo) }}#candidatar" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="row g-3">
+              {{ campo(form.nome) }}
+              {{ campo(form.email) }}
+              {{ campo(form.telefone, 'col-md-6') }}
+              {{ campo(form.linkedin, 'col-md-6') }}
+              {{ campo(form.mensagem, rows=3) }}
+              {{ campo(form.aceite) }}
+            </div>
+            {{ form.enviar(class="btn btn-brand mt-4 px-4 w-100") }}
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if relacionadas %}
+<section class="section pt-0">
+  <div class="container">
+    <div class="section-head mb-3"><h2>Outras vagas de {{ vaga.area_nome }}</h2></div>
+    <div class="row">
+      {% for v in relacionadas %}{{ cartao_vaga(v) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

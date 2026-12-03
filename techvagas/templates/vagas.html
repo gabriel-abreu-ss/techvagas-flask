@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import cartao_vaga with context %}
+
+{% block title %}Vagas e estágios de TI — TechVagas{% endblock %}
+
+{% block content %}
+<header class="section pb-0">
+  <div class="container">
+    <div class="section-head mb-4">
+      <h1 class="h2">Vagas e estágios de TI</h1>
+      <p>Combine os filtros abaixo para encontrar a vaga certa para o seu momento.</p>
+    </div>
+  </div>
+</header>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        <form id="formFiltros" class="filter-panel" method="get" action="{{ url_for('main.vagas') }}">
+          <div class="mb-3">
+            {{ form.q.label(class="form-label") }}
+            {{ form.q(class="form-control", type="search", placeholder="Cargo, empresa ou tecnologia") }}
+          </div>
+          <div class="mb-3">{{ form.area.label(class="form-label") }}{{ form.area(class="form-select") }}</div>
+          <div class="mb-3">{{ form.senioridade.label(class="form-label") }}{{ form.senioridade(class="form-select") }}</div>
+          <div class="mb-3">{{ form.modalidade.label(class="form-label") }}{{ form.modalidade(class="form-select") }}</div>
+          <div class="mb-3">{{ form.ordenar.label(class="form-label") }}{{ form.ordenar(class="form-select") }}</div>
+          <button type="submit" class="btn btn-brand w-100 mb-2">Filtrar</button>
+          <a href="{{ url_for('main.vagas') }}" class="btn btn-ghost w-100">Limpar filtros</a>
+        </form>
+      </div>
+
+      <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="text-muted-soft small">
+            {{ paginacao.total }} vaga{{ '' if paginacao.total == 1 else 's' }} encontrada{{ '' if paginacao.total == 1 else 's' }}
+            {% if paginacao.pages > 1 %}· página {{ paginacao.page }} de {{ paginacao.pages }}{% endif %}
+          </span>
+        </div>
+
+        <div class="row">
+          {% for vaga in paginacao.items %}
+            {{ cartao_vaga(vaga) }}
+          {% endfor %}
+        </div>
+
+        {% if not paginacao.items %}
+        <div class="text-center py-5">
+          <i class="bi bi-search fs-1 text-muted-soft"></i>
+          <p class="mt-2 mb-0">Nenhuma vaga encontrada com esses filtros.</p>
+          <p class="text-muted-soft small">Tente remover algum filtro ou usar outra palavra-chave.</p>
+        </div>
+        {% endif %}
+
+        {% if paginacao.pages > 1 %}
+        <nav aria-label="Paginação das vagas">
+          <ul class="pagination justify-content-center tv-pagination">
+            <li class="page-item {% if not paginacao.has_prev %}disabled{% endif %}">
+              <a class="page-link" href="{{ url_for('main.vagas', pagina=paginacao.prev_num, **filtros) }}">Anterior</a>
+            </li>
+            {% for p in paginacao.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+              {% if p %}
+              <li class="page-item {% if p == paginacao.page %}active{% endif %}">
+                <a class="page-link" href="{{ url_for('main.vagas', pagina=p, **filtros) }}">{{ p }}</a>
+              </li>
+              {% else %}
+              <li class="page-item disabled"><span class="page-link">…</span></li>
+              {% endif %}
+            {% endfor %}
+            <li class="page-item {% if not paginacao.has_next %}disabled{% endif %}">
+              <a class="page-link" href="{{ url_for('main.vagas', pagina=paginacao.next_num, **filtros) }}">Próxima</a>
+            </li>
+          </ul>
+        </nav>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

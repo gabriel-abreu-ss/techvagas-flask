@@ -1,0 +1,73 @@
+{# =========================================================
+   Macros reutilizáveis (Jinja2)
+   ========================================================= #}
+
+{# Cartão de vaga — usado na home, na listagem, em favoritos e na página da empresa #}
+{% macro cartao_vaga(vaga, mostrar_empresa=True) %}
+<div class="col-md-6 col-lg-4 mb-4">
+  <div class="job-card">
+    <div class="d-flex justify-content-between align-items-start">
+      <span class="job-code">{{ vaga.codigo }} · {{ vaga.publicado|data_br }}</span>
+      {{ botao_favorito(vaga) }}
+    </div>
+    <h3><a href="{{ url_for('main.vaga_detalhe', codigo=vaga.codigo) }}" class="stretched-link-title">{{ vaga.titulo }}</a></h3>
+    <div class="job-company">{% if mostrar_empresa %}{{ vaga.empresa.nome }} · {% endif %}{{ vaga.local }}</div>
+    <div class="mb-2">
+      {% for tag in vaga.tags %}<span class="badge-tag">{{ tag }}</span>{% endfor %}
+    </div>
+    <div class="job-meta">
+      <span>{{ vaga.modalidade }} · {{ vaga.senioridade }}</span>
+      <a class="btn btn-sm btn-outline-brand" href="{{ url_for('main.vaga_detalhe', codigo=vaga.codigo) }}">Ver detalhes</a>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+{# Botão de favoritar: funciona via fetch() (script.js) e, sem JS, como formulário comum #}
+{% macro botao_favorito(vaga, classes='') %}
+{% set fav = vaga.codigo in favoritos %}
+<form method="post" action="{{ url_for('main.favoritar', codigo=vaga.codigo) }}" class="d-inline fav-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" class="fav-btn {{ classes }} {% if fav %}is-fav{% endif %}" data-fav="{{ vaga.codigo }}"
+          aria-label="Favoritar vaga" title="{{ 'Remover dos favoritos' if fav else 'Favoritar vaga' }}">
+    <i class="bi {{ 'bi-star-fill' if fav else 'bi-star' }}"></i>
+  </button>
+</form>
+{% endmacro %}
+
+{# Campo de formulário com label, classes Bootstrap e mensagens de erro do WTForms #}
+{% macro campo(field, col='col-12') %}
+<div class="{{ col }}">
+  {% if field.type == 'BooleanField' %}
+    <div class="form-check">
+      {{ field(class="form-check-input" ~ (" is-invalid" if field.errors else "")) }}
+      {{ field.label(class="form-check-label small") }}
+      {% for erro in field.errors %}<div class="invalid-feedback">{{ erro }}</div>{% endfor %}
+    </div>
+  {% else %}
+    {{ field.label(class="form-label") }}
+    {% set base = "form-select" if field.type == 'SelectField' else "form-control" %}
+    {% if field.type == 'TextAreaField' %}
+      {{ field(class=base ~ (" is-invalid" if field.errors else ""), rows=kwargs.get('rows', 4)) }}
+    {% else %}
+      {{ field(class=base ~ (" is-invalid" if field.errors else "")) }}
+    {% endif %}
+    {% for erro in field.errors %}<div class="invalid-feedback">{{ erro }}</div>{% endfor %}
+  {% endif %}
+</div>
+{% endmacro %}
+
+{# Faixa escura de chamada para ação #}
+{% macro cta(titulo, texto, botao, link) %}
+<div class="p-4 p-md-5 rounded-3" style="background:var(--ink);">
+  <div class="row align-items-center gy-3">
+    <div class="col-lg-8">
+      <h2 class="text-white mb-2">{{ titulo }}</h2>
+      <p class="mb-0" style="color:#C9D6DC;">{{ texto }}</p>
+    </div>
+    <div class="col-lg-4 text-lg-end">
+      <a href="{{ link }}" class="btn btn-brand btn-lg">{{ botao }}</a>
+    </div>
+  </div>
+</div>
+{% endmacro %}
