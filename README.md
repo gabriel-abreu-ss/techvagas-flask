@@ -43,7 +43,7 @@ logging (biblioteca padrão), Bootstrap 5 e Bootstrap Icons (via CDN).
 ## 3. Organização da aplicação
 
 ```
-techvagas/
+techvagas-flask/
 ├── app.py                    # Ponto de entrada: cria a aplicação (create_app) e roda o servidor local
 ├── config.py                 # Classes de configuração; lê o .env com python-dotenv
 ├── requirements.txt          # Dependências Python
@@ -193,6 +193,7 @@ Exemplo:
 | `DATABASE_URL` | `sqlite:///instance/techvagas.db` | URL do banco |
 | `AUTO_SEED` | `1` | Insere os dados de exemplo se o banco estiver vazio |
 | `LOG_LEVEL` | `DEBUG` | Nível do log |
+| `LOG_DIR` | `logs/` (na pasta do projeto) | Pasta onde o arquivo de log é gravado |
 | `VAGAS_POR_PAGINA` | `9` | Paginação da listagem |
 
 ---
@@ -239,19 +240,19 @@ python -m pytest -q         # roda os testes automatizados (pip install pytest)
 
 1. Em **Consoles → Bash**, clone o repositório e instale as dependências:
    ```bash
-   git clone https://github.com/SEUUSUARIO/techvagas.git
-   cd techvagas
+   git clone https://github.com/gabriel-abreu-ss/techvagas-flask.git
+   cd techvagas-flask
    python3.10 -m venv venv && source venv/bin/activate
    pip install -r requirements.txt
    cp .env.example .env && nano .env      # defina SECRET_KEY e ADMIN_PASSWORD
    ```
 2. Em **Web → Add a new web app → Manual configuration** (mesma versão do Python do venv).
-3. Em **Virtualenv**, informe `/home/SEUUSUARIO/techvagas/venv`.
+3. Em **Virtualenv**, informe `/home/SEUUSUARIO/techvagas-flask/venv`.
 4. Abra o **WSGI configuration file** e substitua o conteúdo pelo de `pythonanywhere_wsgi.py`, trocando `SEUUSUARIO`.
-5. Em **Static files**, adicione: URL `/static/` → Directory `/home/SEUUSUARIO/techvagas/techvagas/static`.
+5. Em **Static files**, adicione: URL `/static/` → Directory `/home/SEUUSUARIO/techvagas-flask/techvagas/static`.
 6. Clique em **Reload**. O banco e os dados de exemplo são criados no primeiro acesso.
 
-Para ver o log no servidor: `tail -f ~/techvagas/logs/techvagas.log` (os erros também aparecem no *error log* da aba Web).
+Para ver o log no servidor: `tail -f ~/techvagas-flask/logs/techvagas.log` (os erros também aparecem no *error log* da aba Web).
 
 ---
 
