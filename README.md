@@ -3,7 +3,7 @@
 > **Trabalho 2 — Introdução ao Desenvolvimento Web**
 > Aplicação Web dinâmica, com persistência de dados, construída a partir do site estático do Trabalho 1.
 
-- **Aplicação em execução:** https://SEUUSUARIO.pythonanywhere.com
+- **Aplicação em execução:** https://techvagas.pythonanywhere.com
 - **Código-fonte:** https://github.com/gabriel-abreu-ss/techvagas-flask
 
 ---
